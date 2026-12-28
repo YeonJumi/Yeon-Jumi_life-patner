@@ -1938,6 +1938,26 @@
   .flow .fnode.warn { background: var(--warn-bg); border-color: rgba(139, 58, 47, 0.32); color: var(--warn); font-weight: 700; }
   .flow .farrow { color: var(--gold); font-weight: 700; font-size: 13px; }
 
+
+  /* ===== Tab 01 neuro interview figure ===== */
+  .interview-figure { margin: 0; }
+  .interview-figure a {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(15, 30, 55, 0.14);
+    background: #FBF9F4;
+  }
+  .interview-figure img { display: block; width: 100%; height: auto; }
+  .interview-figure figcaption {
+    margin-top: 10px;
+    font-size: 11.8px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    text-align: center;
+  }
+
 </style>
 </head>
 <body>
@@ -2001,113 +2021,21 @@
 
     <div class="sub-panel" id="hs-silson" data-subgroup="tab01" role="tabpanel" aria-labelledby="hs-btn-silson">
     <div class="card">
-      <h2 class="card-title">건강보험 급여 vs 비급여 · 2026 본인부담상한액 <span class="card-note">입원 · 수술 기준 대표 시뮬레이션</span></h2>
-
-      <div class="grid-2">
-        <div class="ctl">
-          <div class="ctl-head"><span class="ctl-label">수술 · 치료비 총액</span><span class="ctl-val" id="h-cost-val">3,000만원</span></div>
-          <div class="num-row">
-            <input type="number" class="num-input" id="h-cost-num" min="50" max="10000" step="10" inputmode="numeric" aria-label="수술 치료비 총액 (만원)">
-            <span>만원 (50만 ~ 1억)</span>
-          </div>
-          <input type="range" id="h-cost-range" min="50" max="10000" step="50" value="3000" aria-label="수술 치료비 총액 슬라이더">
-          <div class="chip-row" id="h-cost-presets" style="margin-top:8px;">
-            <button type="button" class="chip" data-c="300">300만</button>
-            <button type="button" class="chip" data-c="500">500만</button>
-            <button type="button" class="chip" data-c="1000">1,000만</button>
-            <button type="button" class="chip" data-c="3000">3,000만</button>
-            <button type="button" class="chip" data-c="5000">5,000만</button>
-            <button type="button" class="chip" data-c="10000">1억</button>
-          </div>
-        </div>
-        <div class="ctl">
-          <div class="ctl-head"><span class="ctl-label">비급여 비중 (대표 가정 · 조정 가능)</span><span class="ctl-val" id="h-nc-val">40%</span></div>
-          <input type="range" id="h-noncover" min="0" max="100" step="5" value="40" aria-label="비급여 비중 (%)">
-          <p class="hint">비급여(도수치료·비급여 주사·선택진료·상급병실차액 등)는 공단부담과 본인부담상한제 적용에서 제외되어 전액 본인부담입니다.</p>
-        </div>
-      </div>
-
-      <div class="ctl" style="margin-top:14px;">
-        <div class="ctl-head"><span class="ctl-label">건강보험 소득분위 <span class="mini-note">2026 본인부담상한액 · 대표 기준</span></span><span class="ctl-val" id="h-decile-val">5분위 · 280만원</span></div>
-        <div class="chip-grid" id="h-decile-grid"></div>
-      </div>
-
-      <div class="ctl">
-        <div class="ctl-head"><span class="ctl-label">5세대 실손 비급여 유형 <span class="mini-note">2026.5.6 출시 확정</span></span></div>
-        <div class="seg" id="h-gen5-type">
-          <button type="button" class="seg-btn" data-t="severe">중증 비급여 (특약1 · 30%)</button>
-          <button type="button" class="seg-btn" data-t="mild">비중증 비급여 (특약2 · 50%)</button>
-        </div>
-      </div>
-
-      <div class="stat-grid cols-4">
-        <div class="stat-tile"><span>총 치료비</span><strong id="h-s-total">—</strong></div>
-        <div class="stat-tile"><span>급여 총액 (공단부담 포함)</span><strong id="h-s-covered">—</strong></div>
-        <div class="stat-tile"><span>비급여 (전액 본인)</span><strong id="h-s-nc">—</strong></div>
-        <div class="stat-tile gold"><span>급여 본인부담 (상한 전)</span><strong id="h-s-copay">—</strong></div>
-      </div>
-      <div class="break-bar" aria-hidden="true">
-        <div class="bb-seg" id="h-bb-ins" style="background:var(--navy-mid)"></div>
-        <div class="bb-seg" id="h-bb-refund" style="background:var(--gold-light)"></div>
-        <div class="bb-seg" id="h-bb-copay" style="background:var(--gold)"></div>
-        <div class="bb-seg" id="h-bb-nc" style="background:var(--warn)"></div>
-      </div>
-      <div class="bb-legend">
-        <span class="lg-item"><i class="lg-dot" style="background:var(--navy-mid)"></i>공단부담</span>
-        <span class="lg-item"><i class="lg-dot" style="background:var(--gold-light)"></i>본인부담상한제 환급</span>
-        <span class="lg-item"><i class="lg-dot" style="background:var(--gold)"></i>급여 본인부담 잔액</span>
-        <span class="lg-item"><i class="lg-dot" style="background:var(--warn)"></i>비급여 (전액 본인)</span>
-      </div>
-
-      <div class="rs-grid cols-3" style="margin-top:14px;">
-        <div class="rs-item"><span>본인부담상한제 환급액</span><strong id="h-s-refund">—</strong></div>
-        <div class="rs-item"><span>상한제 후 실제 환자 부담</span><strong id="h-s-actual">—</strong></div>
-        <div class="rs-item"><span id="h-s-net-label">실손 5세대 적용 후 최종 부담</span><strong id="h-s-net">—</strong></div>
-      </div>
-
-      <div class="sub-h">1~5세대 실손 입원 · 수술 환급 비교 <span class="card-note">상한제 환급 후 실제 본인부담 기준</span></div>
-      <div class="table-scroll">
-        <table class="tbl">
-          <thead>
-            <tr><th>실손 세대</th><th>자기부담률<br>(급여 / 비급여)</th><th>실손 환급액</th><th>최종 본인부담</th></tr>
-          </thead>
-          <tbody id="h-gen-body"></tbody>
-        </table>
-      </div>
-      <div class="insight-box" id="h-gen-insight"></div>
-      <ul class="note-list">
-        <li>대법원 2023다283913(2024.1.25 선고): 본인부담상한액을 초과해 국민건강보험공단이 최종 부담하는 금액(환급분)은 실손보험 보상대상에서 제외 — 상한제 환급 후 실제 본인부담만 실손 청구 대상.</li>
-        <li>5세대 실손(2026.5.6 출시 확정): 급여 입원 자기부담 20% 유지, 비급여는 중증(특약1·연 5천만 한도·자기부담 30%, 상급·종합병원 입원 연 자기부담 상한 500만원 신설)과 비중증(특약2·연 1천만 한도·자기부담 50%)으로 분리.</li>
-        <li>3세대 실손은 일반 비급여 20%, 도수·체외충격파·비급여 주사·MRI 등 3대 비급여 특약은 30% 적용. 2세대는 급여 10%·비급여 20% 기준(선택형Ⅱ 등 상품에 따라 상이).</li>
-        <li>1세대 실손은 손해보험사 0% 기준(생명보험사 일부 20% 상품 있음).</li>
-        <li>본 시뮬레이션은 급여 입원 본인부담률 20%·비급여 비중 가정에 따른 대표 기준 상담용 계산이며, 실제 보험금은 약관·병원·치료 항목에 따라 달라집니다.</li>
-      </ul>
-    </div>
-
-    <div class="card">
       <h2 class="card-title">실손의료비 — 정의 &amp; 구조 <span class="card-note">급여 · 비급여 · 기본형 · 특약 한눈에</span></h2>
-      <p class="lead-text">실손보험은 내가 낸 병원비나 약값 중 일부를 돌려주는 보험입니다. 의료비는 <strong>급여</strong> 항목과 <strong>비급여</strong> 항목으로 구성되고, 여기서 건강보험이 보장하지 않는 <strong>급여의 본인부담금과 비급여 항목</strong>을 보장하는 보험이 실손보험입니다.</p>
+      <p class="lead-text"><strong>실손보험</strong>은 내가 낸 병원비·약값 중 <strong>건강보험이 부담하지 않은 부분</strong>을 실제 낸 만큼 돌려받는 보험입니다.</p>
 
       <div class="grid-2">
         <div class="num-card gold">
           <span class="num-tag">급여</span>
           <h3>건강보험이 적용되는 의료비</h3>
-          <ul class="chk-list">
-            <li>공단부담금</li>
-            <li>일부본인부담금</li>
-            <li>전액본인부담금</li>
-          </ul>
+          <p>공단부담금 · 일부본인부담금 · 전액본인부담금</p>
         </div>
         <div class="num-card">
           <span class="num-tag">비급여</span>
           <h3>건강보험이 적용되지 않는 의료비</h3>
-          <ul class="chk-list">
-            <li>선택진료료</li>
-            <li>선택진료료 이외</li>
-          </ul>
+          <p>선택진료료 · 선택진료료 이외 — <strong>전액 본인부담</strong></p>
         </div>
       </div>
-      <div class="insight-box"><strong>보상 원리</strong> — 급여·비급여 구분 없이 실제 발생한 의료비(본인부담)를 비례보상합니다.</div>
 
       <div class="sub-h">진료 유형별 의료비 구성</div>
       <div class="num-grid cols-3">
@@ -2116,19 +2044,20 @@
         <div class="num-card"><span class="num-tag">03</span><h3>처방</h3><p>처방조제비</p></div>
       </div>
 
-      <div class="sub-h">무엇을 보장? — 기본형 vs 특별약관(특약)</div>
+      <div class="sub-h">보장 범위 — 기본형 vs 특약</div>
       <div class="grid-2">
         <div class="num-card gold">
           <span class="num-tag">기본형</span>
           <h3>기본적인 병원비 보장</h3>
-          <p>입원비 · 통원비 · 처방 약 비용 등 기본적인 병원비를 보장합니다. 다쳤거나 아플 때, 건강보험이 적용되는 <strong>급여형 의료비</strong> 중심입니다.</p>
+          <p>입원비 · 통원비 · 처방 약값 등 <strong>급여 의료비</strong> 중심</p>
         </div>
         <div class="num-card">
-          <span class="num-tag">특별약관(특약)</span>
-          <h3>추가로 선택해서 가입하는 보장</h3>
-          <p>기본적인 병원비·약값 이외에 <strong>치과 치료 · 도수치료 · 한방치료</strong> 등 추가적인 보장을 받고 싶을 때 선택해서 가입하는 부분입니다. <strong>3대 비급여 · 중증/비중증 특약</strong> 등 선택하는 특약의 종류와 수에 따라 보험료도 달라집니다.</p>
+          <span class="num-tag">특약</span>
+          <h3>추가로 선택해 가입</h3>
+          <p><strong>치과 · 도수 · 한방치료</strong>, <strong>3대 비급여 · 중증/비중증</strong> 등 선택한 만큼 보장·보험료 조정</p>
         </div>
       </div>
+      <div class="insight-box"><strong>한 줄 정리</strong> — 급여는 <strong>본인부담금</strong>, 비급여는 <strong>전액</strong>이 내 몫 → 실손은 세대별 자기부담률을 뺀 나머지를 보장합니다.</div>
     </div>
 
     <div class="card">
@@ -2202,71 +2131,6 @@
         </table>
       </div>
       <p class="chart-src">각 세대의 대표 기준을 요약했습니다. 판매시기·보험사·상품 및 가입 약관에 따라 세부 보장·자기부담률은 달라질 수 있습니다.</p>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">4세대 vs 5세대 — 비급여 핵심 비교 <span class="card-note">금융위원회 자료 기준</span></h2>
-      <div class="table-scroll">
-        <table class="tbl compact matrix" style="min-width:780px;">
-          <thead>
-            <tr>
-              <th rowspan="2">구분</th>
-              <th rowspan="2">현행 (4세대)</th>
-              <th colspan="2">신규 상품 (5세대)</th>
-            </tr>
-            <tr>
-              <th>중증 (특약1)</th>
-              <th>비중증 (특약2)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>보상한도</strong></td>
-              <td class="txt">연간 5,000만원<br>통원 회당 20만원<br>입원 한도 없음</td>
-              <td class="txt">좌동</td>
-              <td class="txt">연간 1,000만원<br>통원 일당 20만원<br>입원(병·의원) 회당 300만원</td>
-            </tr>
-            <tr>
-              <td><strong>자기부담률</strong></td>
-              <td class="txt">입원 30%<br>외래 최대(30%, 3만원)</td>
-              <td class="txt">좌동</td>
-              <td class="txt">입원 50%<br>외래 최대(50%, 5만원)</td>
-            </tr>
-            <tr>
-              <td><strong>자기부담 한도</strong></td>
-              <td class="txt">없음</td>
-              <td class="txt"><span class="cell-strong">입원(상종·종병) 500만원 신설</span></td>
-              <td class="txt">없음</td>
-            </tr>
-            <tr>
-              <td><strong>보험금 미지급</strong></td>
-              <td class="txt">미용·성형 등</td>
-              <td class="txt">좌동</td>
-              <td class="txt">좌동 + 미등재 신의료기술<br>일부 비급여(도수·체외·증식 등 근골격계 치료, 비급여 주사제 등)</td>
-            </tr>
-            <tr>
-              <td><strong>할인·할증제</strong></td>
-              <td class="txt">이용량에 따라 할인·할증<br>(단, 중증질환 제외)</td>
-              <td class="txt">좌동(제외)</td>
-              <td class="txt">할인·할증 적용</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="chart-src">자료: 금융위원회 보도자료(5세대 실손의료보험 개편 방안) 기준 정리 · 상담 참고용</p>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">5세대 실손 — 핵심 특징 7 <span class="card-note">2026 상반기 출시 · 중증/비중증 특약</span></h2>
-      <div class="num-grid cols-2">
-        <div class="num-card"><span class="num-tag">01</span><h3>보험료 수준</h3><p>4세대 대비 약 <strong>30~50% 저렴</strong> — 월 1만원 이하의 낮은 가격대 설계 가능</p></div>
-        <div class="num-card"><span class="num-tag">02</span><h3>비급여 보장 체계</h3><p>비급여를 <strong>‘중증’과 ‘비중증’으로 이원화</strong>한 세분화된 보상 체계 적용</p></div>
-        <div class="num-card"><span class="num-tag">03</span><h3>중증 질환 보장</h3><p><strong>암·뇌·심장 등 중증 질환</strong>은 기존 보장 수준 유지 및 폭넓은 보장</p></div>
-        <div class="num-card"><span class="num-tag">04</span><h3>비중증 비급여 보장</h3><p>도수치료·영양제 주사 등 비중증 항목의 <strong>자기부담률 상향(최대 50%) 및 한도 축소</strong></p></div>
-        <div class="num-card"><span class="num-tag">05</span><h3>3대 비급여 특약</h3><p>도수치료·체외충격파·비급여 주사제·MRI 등 <strong>보장 제외 또는 엄격히 제한</strong></p></div>
-        <div class="num-card"><span class="num-tag">06</span><h3>가입자 혜택</h3><p>병원 이용이 적은 <strong>‘착한 가입자’</strong> 기본 보험료 할인 및 무사고 혜택 제공</p></div>
-        <div class="num-card" style="grid-column:1/-1;"><span class="num-tag">07</span><h3>재가입 주기</h3><p>2013년 4월 이후 가입자와 동일하게 <strong>주기적 재가입 필요</strong></p></div>
-      </div>
     </div>
 
     <div class="card">
@@ -2543,53 +2407,58 @@
 
     <div class="sub-panel" id="hs-cancer" data-subgroup="tab01" role="tabpanel" aria-labelledby="hs-btn-cancer" hidden>
     <div class="card">
-      <h2 class="card-title">3대 질환 소득공백 계산기 <span class="card-note">선택한 질환만 합계에 반영 · 금액 단위 만원</span></h2>
+      <h2 class="card-title">암 평균 치료비 — 공식 통계자료 <span class="card-note">건강보험심사평가원 2025년 진료분 · 비급여 제외</span></h2>
+      <p class="lead-text">같은 암도 종류에 따라 1년 진료비가 <strong>10배 이상</strong> 차이 납니다. 아래는 건강보험심사평가원이 공개한 <strong>「암 상병 진료비 통계」(2025년 진료분)</strong>의 1인당 연간 급여 진료비입니다.</p>
 
-      <div class="ctl">
-        <div class="ctl-head"><span class="ctl-label">질환 선택 · 질환별 소득공백 기간 / 기존 진단금</span><span class="ctl-val" id="h-sel-count">3개 질환</span></div>
-        <div class="disease-list" id="h-disease-list"></div>
-        <p class="inline-err" id="h-err" role="status" aria-live="polite"></p>
-      </div>
-
-      <div class="grid-2">
-        <div class="ctl">
-          <div class="ctl-head"><span class="ctl-label">월 고정지출 (생활비 · 대출 · 보험료 등)</span><span class="ctl-val" id="h-expense-val">300만원</span></div>
-          <input type="range" id="h-expense" min="100" max="1000" step="10" value="300" aria-label="월 고정지출 (만원)">
+      <div class="stat-grid cols-3">
+        <div class="stat-tile gold">
+          <span>전체 암 환자 1인당 연간 진료비 · 2023년</span>
+          <strong>520.5만원</strong>
+          <span style="margin:2px 0 0;font-size:10.5px;">건강보험심사평가원 보도자료 (2024.3)</span>
         </div>
-        <div class="ctl">
-          <div class="ctl-head"><span class="ctl-label">예비 치료비 버퍼 (질환 1건당 · 비급여)</span><span class="ctl-val" id="h-buffer-val">3,000만원</span></div>
-          <input type="range" id="h-buffer" min="0" max="10000" step="500" value="3000" aria-label="예비 치료비 버퍼 (만원)">
+        <div class="stat-tile">
+          <span>암질환 건강보험 보장률 · 2023년</span>
+          <strong>76.3%</strong>
+          <span style="margin:2px 0 0;font-size:10.5px;">국민건강보험공단 진료비 실태조사 (2025.1)</span>
         </div>
-      </div>
-
-      <div class="ctl">
-        <div class="ctl-head"><span class="ctl-label">소득공백 기간 빠른 선택 <span class="mini-note">질환별 공백 개월에 일괄 적용 · 개별 수정 가능</span></span></div>
-        <div class="chip-row" id="h-month-quick">
-          <button type="button" class="chip" data-m="12">12개월</button>
-          <button type="button" class="chip" data-m="24">24개월</button>
-          <button type="button" class="chip" data-m="36">36개월</button>
+        <div class="stat-tile">
+          <span>비급여 포함 암 환자 평균 치료비 · 2016년</span>
+          <strong>2,877만원</strong>
+          <span style="margin:2px 0 0;font-size:10.5px;">한국암치료보장성확대협력단 설문조사</span>
         </div>
       </div>
 
-      <div class="result-hero" style="margin-top:18px;">
-        <div class="rh-main">
-          <div>
-            <div class="metric-caption">3대 질환 방어율 (보유 진단금 ÷ 총 필요자금)</div>
-            <div class="metric-big" id="h-defense">—</div>
-          </div>
-          <span class="pill warn" id="h-defense-pill">계산 중</span>
-        </div>
-        <div class="rh-grid cols-4">
-          <div><div class="hero-cell-label">총 필요자금</div><div class="hero-cell-val" id="h-need">—</div></div>
-          <div><div class="hero-cell-label">보유 진단금</div><div class="hero-cell-val" id="h-cov">—</div></div>
-          <div><div class="hero-cell-label">소득공백 (부족분)</div><div class="hero-cell-val" id="h-gap">—</div></div>
-          <div><div class="hero-cell-label">선택 질환</div><div class="hero-cell-val" id="h-selnames">—</div></div>
-        </div>
-        <div class="def-bar">
-          <div class="def-bar-head"><span>보유 진단금으로 메울 수 있는 비율</span><span id="h-def-pct">0%</span></div>
-          <div class="def-track"><div class="def-fill" id="h-def-fill"></div></div>
-        </div>
+      <div class="sub-h">주요 암종별 1인당 연간 급여 진료비 · 2025년 <span class="card-note">요양급여비용 ÷ 환자 수</span></div>
+      <div class="table-scroll">
+        <table class="tbl compact">
+          <thead>
+            <tr>
+              <th>암종</th>
+              <th>1인당 연간 급여 진료비</th>
+              <th>1인당 연간 입·내원일수</th>
+              <th>1인당 연간 급여 본인부담<br>(상한제 환급 전)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>다발성 골수종</strong></td><td><strong>2,557.3만원</strong></td><td>33.7일</td><td>173.7만원</td></tr>
+            <tr><td><strong>백혈병</strong></td><td><strong>1,909.4만원</strong></td><td>23.7일</td><td>156.2만원</td></tr>
+            <tr><td><strong>췌장암</strong></td><td><strong>1,542.8만원</strong></td><td>39.1일</td><td>140.1만원</td></tr>
+            <tr><td><strong>뇌암</strong></td><td><strong>1,418.6만원</strong></td><td>35.4일</td><td>133.0만원</td></tr>
+            <tr><td><strong>폐암</strong></td><td><strong>960.2만원</strong></td><td>20.9일</td><td>81.7만원</td></tr>
+            <tr><td><strong>간암</strong></td><td><strong>959.6만원</strong></td><td>19.4일</td><td>88.9만원</td></tr>
+            <tr><td><strong>대장암</strong></td><td><strong>593.7만원</strong></td><td>16.6일</td><td>57.8만원</td></tr>
+            <tr><td><strong>유방암</strong></td><td><strong>587.0만원</strong></td><td>17.2일</td><td>66.6만원</td></tr>
+            <tr><td><strong>위암</strong></td><td><strong>419.8만원</strong></td><td>12.0일</td><td>41.8만원</td></tr>
+            <tr><td><strong>갑상선암</strong></td><td><strong>91.7만원</strong></td><td>4.4일</td><td>16.2만원</td></tr>
+          </tbody>
+        </table>
       </div>
+      <div class="insight-box"><strong>상담 포인트</strong> — 급여 진료비만 보면 췌장암은 1년에 약 <strong>1,543만원</strong>, 갑상선암은 <strong>92만원</strong> 수준. 여기에 비급여 항암제·로봇수술·병실차액 등이 더해지면 실제 가계 부담은 커지고, 암질환 건강보험 보장률은 <strong>76.3%</strong>로 급여 진료비의 약 4분의 1은 환자 몫입니다.</div>
+      <p class="chart-src">출처 ① 건강보험심사평가원 「암 상병 진료비 통계(2025년 진료분)」(2026.9 공개) — 1인당 급여 진료비·입·내원일수는 요양급여비용(비급여 제외) ÷ 환자 수, 1인당 급여 본인부담은 (요양급여비용−보험자부담금) ÷ 환자 수(본인부담상한제 사후환급 전). ② 건강보험심사평가원 보도자료(2024.3.21) — 2023년 악성신생물 1인당 진료비 520만 5,326원. ③ 국민건강보험공단 「2023년도 건강보험환자 진료비 실태조사」(2025.1) — 암질환 건강보험 보장률 76.3%. ④ 한국암치료보장성확대협력단 설문조사(2016) — 비급여 치료 포함 암 환자 평균 치료비 2,877만원(비급여 항암제 2,061만원). 모든 수치는 진료받은 환자 1인당 연간 평균으로, 병기·치료법·병원·비급여 사용 여부에 따라 달라집니다.</p>
+      <ul class="note-list">
+        <li>비급여(선택진료·신약·병실차액·영양제 등)는 요양급여비용에 포함되지 않아 위 표의 금액보다 실제 부담이 더 클 수 있습니다.</li>
+        <li>2025년 수치는 주상병 기준·요양기관 청구 심사결정분이며, 환자 수 산정 시 다른 암종과 중복될 수 있습니다.</li>
+      </ul>
     </div>
 
     <div class="card">
@@ -2701,23 +2570,15 @@
 
     <div class="card">
       <h2 class="card-title">신경외과 전문의 인터뷰 — 현장 인사이트 <span class="card-note">질병코드 · 보장범위 상담 참고</span></h2>
-      <div class="grid-2">
-        <div class="num-card gold">
-          <span class="num-tag">Q. I64 코드는?</span>
-          <p>“뇌출혈은 I60·I61·I62 코드, 뇌경색은 I63 코드를 주게 됩니다. <strong>I64 코드는 뇌출혈이나 뇌경색이 아닌 뇌졸중</strong>인데, 보통 잘 모르거나 애매할 때 내리는 경우가 많습니다. 그래서 <strong>전문장비가 없는 작은 병원에서 I64 코드를 내고 큰 병원으로 이관</strong>하는 경우가 많지요.”</p>
-          <span class="diff-note">전문의 인터뷰 인용</span>
-        </div>
-        <div class="num-card gold">
-          <span class="num-tag">Q. I67·68·69 코드는?</span>
-          <p>“I67·68·69 코드는 엄청 많이 냅니다. <strong>혈관이 좁아졌다 하면 무조건 I67 코드</strong>를 받는다고 생각하시면 됩니다. 그리고 <strong>후유증이 I69 코드</strong>입니다. 정말 I67은 어마어마하게 많습니다. <strong>I65·66·67·69 코드는 60세 이후 MRI만 찍어도 70% 이상</strong> 나올 것 같네요.”</p>
-          <span class="diff-note">전문의 개인 소견 포함 · 인터뷰 인용</span>
-        </div>
-      </div>
-      <div class="insight-box"><strong>상담 활용</strong> — I65·66·67·69는 60세 이후 MRI에서 흔히 확인되는 소견이라는 현장 의견이 있습니다. 질병코드와 특약 담보(특정뇌졸중·급성뇌경색·뇌출혈 등)를 함께 대조해 보세요.</div>
+      <figure class="interview-figure">
+        <a href="./neuro-interview.jpg" target="_blank" rel="noopener" aria-label="신경외과 전문의 인터뷰 기사 이미지 원본 크기로 열기">
+          <img src="./neuro-interview.jpg" alt="신경외과 전문의 인터뷰 기사형 요약" loading="lazy">
+        </a>
+        <figcaption>I64 · I67·I68·I69 질병코드에 대한 신경외과 전문의 현장 의견 인터뷰 요약 — 이미지를 누르면 원본 크기로 열립니다.</figcaption>
+      </figure>
       <ul class="note-list">
         <li>인터뷰 내용은 현장 참고용이며, 보험금 지급 여부는 약관·진단서·질병분류코드에 따라 결정됩니다.</li>
       </ul>
-    </div>
     </div>
 
     <div class="sub-panel" id="hs-care" data-subgroup="tab01" role="tabpanel" aria-labelledby="hs-btn-care" hidden>
@@ -2982,11 +2843,11 @@
     <div class="card">
       <label class="field-label" for="h-client">고객명 · 상담 메모 (선택)</label>
       <input type="text" class="txt-input" id="h-client" placeholder="예: 김OO 고객님 (50대 · 암·뇌·심 보장 점검)">
-      <span class="field-label mt">자동 생성 상담 요약</span>
-      <textarea id="h-summary" class="summary-preview" readonly rows="9" aria-label="건강자산 진단 요약"></textarea>
+      <span class="field-label mt">건강자산 상담 메모 (직접 입력 · 자동 저장)</span>
+      <textarea id="h-summary" class="summary-preview" rows="9" aria-label="건강자산 상담 메모"></textarea>
       <div class="actions">
         <button type="button" class="btn-secondary" id="h-reset"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg><span id="h-reset-label">초기화</span></button>
-        <button type="button" class="btn-primary" id="h-select"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg><span id="h-select-label">요약 전체 선택</span></button>
+        <button type="button" class="btn-primary" id="h-select"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg><span id="h-select-label">메모 전체 선택</span></button>
       </div>
     </div>
   </section>
@@ -4514,34 +4375,18 @@
 
 <script>
 (function () {
-  var C = window.CS;
+  /* Tab 01 건강자산 — 상담 메모 (계산기 삭제 후 메모형 요약으로 변경) */
   var P = 'cs_h_';
-  var COPAY_RATE = 0.20;
-  var DISEASES = [
-    { key: 'cancer', name: '암', tag: '진단금 · 수술 · 항암치료', defMonths: 24, defCov: 3000 },
-    { key: 'brain', name: '뇌혈관', tag: '뇌출혈 · 뇌경색 · 수술', defMonths: 24, defCov: 1000 },
-    { key: 'heart', name: '심혈관', tag: '급성심근경색 · 협심증 · 수술', defMonths: 24, defCov: 1000 }
-  ];
-  var DECILES = [90, 110, 150, 220, 280, 360, 430, 520, 640, 843];
+  var BODY = [
+    '■ 실손 — 가입 세대(1~5세대) · 자기부담률 · 면책 항목 확인',
+    '■ 암 — 2025년 1인당 연간 급여 진료비: 췌장 1,542.8만 · 폐 960.2만 · 간 959.6만원 / 비급여·소득공백 점검',
+    '■ 뇌심 — 허혈성심장(I20~I25) · 뇌혈관(I60~I69) 특약별 지급 대상 대조',
+    '■ 치매간병 — 요양병원·요양원·통합간병병동 본인부담 비교'
+  ].join('\n');
 
   function lsGet(k) { try { return localStorage.getItem(P + k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(P + k, String(v)); } catch (e) {} }
   function lsRemove(k) { try { localStorage.removeItem(P + k); } catch (e) {} }
-  function getNum(k, fb) {
-    var raw = lsGet(k);
-    if (raw === null || raw === '') return fb;
-    var n = parseFloat(raw);
-    return isFinite(n) ? n : fb;
-  }
-  function getFlag(k, fb) {
-    var raw = lsGet(k);
-    if (raw === null) return fb;
-    return raw === '1';
-  }
-  function getStr(k, fb) {
-    var raw = lsGet(k);
-    return raw === null ? fb : raw;
-  }
   function clearPrefix(prefix) {
     try {
       var dels = [];
@@ -4552,305 +4397,43 @@
       dels.forEach(function (k) { localStorage.removeItem(k); });
     } catch (e) {}
   }
-  function setIfIdle(id, v) {
-    var el = document.getElementById(id);
-    if (el && document.activeElement !== el) el.value = v;
-  }
 
-  var listEl = document.getElementById('h-disease-list');
-  listEl.innerHTML = DISEASES.map(function (d) {
-    return '<div class="disease-row" data-key="' + d.key + '">' +
-      '<button type="button" class="dis-toggle" role="checkbox" aria-checked="true" data-key="' + d.key + '" aria-label="' + d.name + ' 선택">' +
-        '<span class="check-box"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>' +
-        '<span class="dis-label"><span class="dis-name">' + d.name + '</span><span class="dis-tag">' + d.tag + '</span></span>' +
-      '</button>' +
-      '<div class="dis-fields">' +
-        '<div class="mini-field"><label for="h-m-' + d.key + '">소득공백 개월</label><div class="num-wrap"><input type="number" class="num-input" id="h-m-' + d.key + '" data-kind="m" data-key="' + d.key + '" min="1" max="120" step="1" inputmode="numeric"><em>개월</em></div></div>' +
-        '<div class="mini-field"><label for="h-c-' + d.key + '">기존 진단금</label><div class="num-wrap"><input type="number" class="num-input" id="h-c-' + d.key + '" data-kind="c" data-key="' + d.key + '" min="0" max="100000" step="100" inputmode="numeric"><em>만원</em></div></div>' +
-      '</div>' +
-      '<div class="dis-result" id="h-res-' + d.key + '"></div>' +
-    '</div>';
-  }).join('');
-
-  document.getElementById('h-decile-grid').innerHTML = DECILES.map(function (cap, i) {
-    return '<button type="button" class="chip" data-d="' + (i + 1) + '">' + (i + 1) + '분위<small>상한 ' + cap.toLocaleString() + '만</small></button>';
-  }).join('');
-
-  function syncUI() {
-    var expense = C.clamp(Math.round(getNum('expense', 300)), 100, 1000);
-    var buffer = C.clamp(Math.round(getNum('buffer', 3000)), 0, 10000);
-    var cost = C.clamp(Math.round(getNum('cost', 3000)), 50, 10000);
-    var noncover = C.clamp(Math.round(getNum('noncover', 40)), 0, 100);
-    var decile = C.clamp(Math.round(getNum('decile', 5)), 1, 10);
-    var gen5 = getStr('gen5', 'severe');
-    if (gen5 !== 'severe' && gen5 !== 'mild') gen5 = 'severe';
-    var client = getStr('client', '');
-
-    setIfIdle('h-expense', expense);
-    setIfIdle('h-buffer', buffer);
-    setIfIdle('h-cost-range', cost);
-    setIfIdle('h-cost-num', cost);
-    setIfIdle('h-noncover', noncover);
-    setIfIdle('h-client', client);
-
-    document.getElementById('h-expense-val').textContent = C.fmtManWon(expense);
-    document.getElementById('h-buffer-val').textContent = C.fmtManWon(buffer);
-
-    var totalNeed = 0, totalCov = 0, totalGap = 0;
-    var selNames = [];
-    var perLines = [];
-    DISEASES.forEach(function (d) {
-      var active = getFlag('d_' + d.key, true);
-      var months = C.clamp(Math.round(getNum('m_' + d.key, d.defMonths)), 1, 120);
-      var cov = C.clamp(Math.round(getNum('c_' + d.key, d.defCov)), 0, 100000);
-      var row = document.querySelector('.disease-row[data-key="' + d.key + '"]');
-      var toggle = row.querySelector('.dis-toggle');
-      row.classList.toggle('is-on', active);
-      row.classList.toggle('is-off', !active);
-      toggle.setAttribute('aria-checked', active ? 'true' : 'false');
-      setIfIdle('h-m-' + d.key, months);
-      setIfIdle('h-c-' + d.key, cov);
-
-      var need = expense * months + buffer;
-      var gap = Math.max(0, need - cov);
-      var dRate = need > 0 ? Math.min(100, (cov / need) * 100) : 0;
-      var res = document.getElementById('h-res-' + d.key);
-      if (active) {
-        totalNeed += need;
-        totalCov += cov;
-        totalGap += gap;
-        selNames.push(d.name);
-        res.innerHTML = '<div class="dis-res-main">필요 ' + C.fmtMan(need) + ' · 부족 <strong>' + C.fmtMan(gap) + '</strong></div>' +
-          '<div class="dis-res-sub">보유 진단금 ' + C.fmtMan(cov) + ' · 방어율 ' + dRate.toFixed(1) + '%</div>';
-      } else {
-        res.innerHTML = '<div class="dis-res-main" style="color:var(--text-muted);">합계에서 제외됨</div>' +
-          '<div class="dis-res-sub">필요 ' + C.fmtMan(need) + ' · 보유 ' + C.fmtMan(cov) + '</div>';
-      }
-      perLines.push((active ? '' : '(제외) ') + d.name + ' 필요 ' + C.fmtMan(need) + ' · 보유 ' + C.fmtMan(cov) + ' · 부족 ' + C.fmtMan(gap) + ' (방어율 ' + dRate.toFixed(1) + '%)');
-    });
-
-    var defense = totalNeed > 0 ? (totalCov / totalNeed) * 100 : 0;
-    var defenseShown = Math.min(100, defense);
-    document.getElementById('h-defense').textContent = totalNeed > 0 ? defense.toFixed(1) + '%' : '—';
-    document.getElementById('h-def-pct').textContent = defenseShown.toFixed(1) + '%';
-    document.getElementById('h-def-fill').style.width = defenseShown.toFixed(1) + '%';
-    document.getElementById('h-need').textContent = C.fmtManWon(totalNeed);
-    document.getElementById('h-cov').textContent = C.fmtManWon(totalCov);
-    document.getElementById('h-gap').textContent = C.fmtManWon(totalGap);
-    document.getElementById('h-selnames').textContent = selNames.length ? selNames.join(' · ') : '없음';
-    document.getElementById('h-sel-count').textContent = selNames.length + '개 질환';
-
-    var pill = document.getElementById('h-defense-pill');
-    if (!selNames.length) {
-      pill.className = 'pill warn';
-      pill.textContent = '질환을 선택해 주세요';
-    } else if (defense >= 100) {
-      pill.className = 'pill ok';
-      pill.textContent = '필요자금 100% 이상 충분';
-    } else if (defense >= 60) {
-      pill.className = 'pill gold';
-      pill.textContent = '일부 보완 필요';
-    } else {
-      pill.className = 'pill warn';
-      pill.textContent = '소득공백 보완 시급';
-    }
-
-    document.getElementById('h-err').textContent = selNames.length ? '' : '질환을 1개 이상 선택하면 소득공백 합계가 계산됩니다.';
-
-    var allMonths = DISEASES.map(function (d) { return C.clamp(Math.round(getNum('m_' + d.key, d.defMonths)), 1, 120); });
-    Array.prototype.forEach.call(document.querySelectorAll('#h-month-quick .chip'), function (b) {
-      var m = parseInt(b.getAttribute('data-m'), 10);
-      b.classList.toggle('active', allMonths.every(function (v) { return v === m; }));
-    });
-
-    /* ---- 1B: 급여 vs 비급여 · 상한제 · 실손 세대 비교 ---- */
-    var nr = noncover / 100;
-    var covered = cost * (1 - nr);
-    var noncov = cost * nr;
-    var copay = covered * COPAY_RATE;
-    var ins = covered - copay;
-    var cap = DECILES[decile - 1];
-    var refund = Math.max(0, copay - cap);
-    var copayLeft = copay - refund;
-    var actual = copayLeft + noncov;
-
-    document.getElementById('h-cost-val').textContent = C.fmtManWon(cost);
-    document.getElementById('h-nc-val').textContent = Math.round(noncover) + '%';
-    document.getElementById('h-decile-val').textContent = decile + '분위 · ' + cap.toLocaleString() + '만원';
-    document.getElementById('h-s-total').textContent = C.fmtManWon(cost);
-    document.getElementById('h-s-covered').textContent = C.fmtManWon(covered);
-    document.getElementById('h-s-nc').textContent = C.fmtManWon(noncov);
-    document.getElementById('h-s-copay').textContent = C.fmtManWon(copay);
-    document.getElementById('h-s-refund').textContent = C.fmtManWon(refund);
-    document.getElementById('h-s-actual').textContent = C.fmtManWon(actual);
-
-    function pct(v) { return cost > 0 ? ((v / cost) * 100).toFixed(2) + '%' : '0%'; }
-    document.getElementById('h-bb-ins').style.width = pct(ins);
-    document.getElementById('h-bb-refund').style.width = pct(refund);
-    document.getElementById('h-bb-copay').style.width = pct(copayLeft);
-    document.getElementById('h-bb-nc').style.width = pct(noncov);
-
-    Array.prototype.forEach.call(document.querySelectorAll('#h-decile-grid .chip'), function (b) {
-      b.classList.toggle('active', parseInt(b.getAttribute('data-d'), 10) === decile);
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('#h-gen5-type .seg-btn'), function (b) {
-      b.classList.toggle('active', b.getAttribute('data-t') === gen5);
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('#h-cost-presets .chip'), function (b) {
-      b.classList.toggle('active', parseInt(b.getAttribute('data-c'), 10) === cost);
-    });
-
-    var gen1 = Math.min(actual, copayLeft + noncov);
-    var gen2 = Math.min(actual, copayLeft * 0.9 + noncov * 0.8);
-    var gen4 = Math.min(actual, copayLeft * 0.8 + noncov * 0.7);
-    var g5copayRefund = copayLeft * 0.8;
-    var g5ncRefund;
-    if (gen5 === 'severe') {
-      var selfNc = Math.min(noncov * 0.3, 500);
-      g5ncRefund = Math.min(Math.max(0, noncov - selfNc), 5000);
-    } else {
-      g5ncRefund = Math.min(noncov * 0.5, 300, 1000);
-    }
-    var gen5r = Math.min(actual, g5copayRefund + g5ncRefund);
-
-    var rows = [
-      { name: '1세대', sub: '~2009.9 · 손보 0% 기준', rate: '0% / 0%', refund: gen1 },
-      { name: '2세대', sub: '2009.10~2017.3', rate: '10% / 20%', refund: gen2 },
-      { name: '3세대', sub: '2017.4~2021.6 · 3대 특약 30%', rate: '10% / 20%', refund: gen2 },
-      { name: '4세대', sub: '2021.7~2026.5.5', rate: '20% / 30%', refund: gen4 },
-      { name: '5세대', sub: '2026.5.6~ · ' + (gen5 === 'severe' ? '중증 특약1' : '비중증 특약2'), rate: (gen5 === 'severe' ? '20% / 30%' : '20% / 50%'), refund: gen5r, active: true }
-    ];
-
-    document.getElementById('h-gen-body').innerHTML = rows.map(function (r) {
-      var ref = Math.max(0, Math.min(actual, r.refund));
-      var finalPay = Math.max(0, actual - ref);
-      return '<tr class="' + (r.active ? 'is-active' : '') + '">' +
-        '<td><strong>' + r.name + '</strong><span class="sub">' + r.sub + '</span></td>' +
-        '<td>' + r.rate + '</td>' +
-        '<td>' + C.fmtManWon(ref) + '</td>' +
-        '<td>' + C.fmtManWon(finalPay) + '</td>' +
-        '</tr>';
-    }).join('');
-
-    var gen5Final = Math.max(0, actual - Math.max(0, Math.min(actual, gen5r)));
-    document.getElementById('h-s-net-label').textContent = '실손 5세대(' + (gen5 === 'severe' ? '중증' : '비중증') + ') 적용 후 최종 부담';
-    document.getElementById('h-s-net').textContent = C.fmtManWon(gen5Final);
-
-    var insHtml = '';
-    if (refund > 0) {
-      insHtml += '본인부담상한제로 급여 본인부담 ' + C.fmtManWon(copay) + ' 중 ' + C.fmtManWon(refund) + '이 공단 환급 → 실제 환자 부담은 ' + C.fmtManWon(actual) + '입니다. ';
-    } else {
-      insHtml += '급여 본인부담 ' + C.fmtManWon(copay) + '이 ' + decile + '분위 상한액(' + cap.toLocaleString() + '만원) 이하라 상한제 환급은 없습니다. ';
-    }
-    insHtml += '비급여 ' + C.fmtManWon(noncov) + '은 상한제·공단부담 적용 제외로 전액 본인부담이며, 실손 세대별 자기부담률 차이가 이 구간에서 크게 나타납니다.';
-    if (gen5 === 'severe') {
-      if (noncov * 0.3 > 500) {
-        insHtml += ' <strong>5세대 중증 특약</strong>은 상급·종합병원 입원 시 연 자기부담 상한 500만원이 적용되어 비급여 자기부담이 ' + C.fmtManWon(noncov * 0.3) + ' → 500만원으로 줄어듭니다.';
-      } else {
-        insHtml += ' <strong>5세대 중증 특약</strong>은 이 비급여 규모(자기부담 ' + C.fmtManWon(noncov * 0.3) + ')에서 연 자기부담 상한 500만원에 아직 닿지 않아 4세대(30%)와 동일한 결과입니다.';
-      }
-    } else {
-      insHtml += ' <strong>5세대 비중증 특약(특약2)</strong>은 자기부담률 50% · 입원 회당 300만원 · 연 1천만원 한도가 적용됩니다(도수치료·체외충격파·비급여 주사제는 보장 제외).';
-    }
-    document.getElementById('h-gen-insight').innerHTML = insHtml;
-
-    /* ---- 상담 요약 ---- */
-    var lines = [];
-    lines.push('[건강자산 진단 요약]' + (client.trim() ? ' ' + client.trim() : ''));
-    lines.push('■ 3대 질환 소득공백 (선택: ' + (selNames.length ? selNames.join('·') : '없음') + ')');
-    lines.push('• 월 고정지출 ' + C.fmtManWon(expense) + ' · 예비 치료비 버퍼(질환당) ' + C.fmtManWon(buffer));
-    lines.push('• 총 필요자금 ' + C.fmtManWon(totalNeed) + ' / 보유 진단금 ' + C.fmtManWon(totalCov) + ' / 소득공백 ' + C.fmtManWon(totalGap) + ' → 방어율 ' + (totalNeed > 0 ? defense.toFixed(1) + '%' : '-'));
-    perLines.forEach(function (t) { lines.push('  - ' + t); });
-    lines.push('■ 수술·치료비 시뮬레이션 (총 ' + C.fmtManWon(cost) + ' · 비급여 ' + Math.round(noncover) + '% · ' + decile + '분위 상한 ' + cap.toLocaleString() + '만원)');
-    lines.push('• 급여 ' + C.fmtManWon(covered) + ' (공단부담 ' + C.fmtManWon(ins) + ' / 자기부담 ' + C.fmtManWon(copay) + ') · 비급여 ' + C.fmtManWon(noncov));
-    lines.push('• 본인부담상한제 환급 ' + C.fmtManWon(refund) + ' → 실제 환자 부담 ' + C.fmtManWon(actual));
-    lines.push('• 세대별 최종 본인부담: 1세대 ' + C.fmtManWon(Math.max(0, actual - Math.min(actual, gen1))) +
-      ' · 2·3세대 ' + C.fmtManWon(Math.max(0, actual - gen2)) +
-      ' · 4세대 ' + C.fmtManWon(Math.max(0, actual - gen4)) +
-      ' · 5세대(' + (gen5 === 'severe' ? '중증' : '비중증') + ') ' + C.fmtManWon(gen5Final));
-    document.getElementById('h-summary').value = lines.join('\n');
-  }
-
-  /* ---- 이벤트 ---- */
-  document.getElementById('h-expense').addEventListener('input', function (e) { lsSet('expense', e.target.value); syncUI(); });
-  document.getElementById('h-buffer').addEventListener('input', function (e) { lsSet('buffer', e.target.value); syncUI(); });
-
-  listEl.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('.dis-toggle') : null;
-    if (!btn) return;
-    var key = btn.getAttribute('data-key');
-    lsSet('d_' + key, getFlag('d_' + key, true) ? '0' : '1');
-    syncUI();
-  });
-
-  listEl.addEventListener('input', function (e) {
-    var el = e.target;
-    if (!el.classList || !el.classList.contains('num-input')) return;
-    var kind = el.getAttribute('data-kind');
-    var key = el.getAttribute('data-key');
-    var n = parseInt(el.value, 10);
-    if (kind === 'm') {
-      if (isFinite(n) && n >= 1 && n <= 120) { lsSet('m_' + key, n); syncUI(); }
-    } else if (isFinite(n) && n >= 0 && n <= 100000) {
-      lsSet('c_' + key, n);
-      syncUI();
-    }
-  });
-
-  listEl.addEventListener('blur', function (e) {
-    if (e.target && e.target.classList && e.target.classList.contains('num-input')) syncUI();
-  }, true);
-
-  document.getElementById('h-month-quick').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.chip') : null;
-    if (!b) return;
-    var m = parseInt(b.getAttribute('data-m'), 10);
-    DISEASES.forEach(function (d) { lsSet('m_' + d.key, m); });
-    syncUI();
-  });
-
-  var costNum = document.getElementById('h-cost-num');
-  var costRange = document.getElementById('h-cost-range');
-  costNum.addEventListener('input', function () {
-    var n = parseInt(costNum.value, 10);
-    if (isFinite(n) && n >= 50 && n <= 10000) { lsSet('cost', n); syncUI(); }
-  });
-  costNum.addEventListener('blur', function () { syncUI(); });
-  costRange.addEventListener('input', function () { lsSet('cost', costRange.value); syncUI(); });
-  document.getElementById('h-cost-presets').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.chip') : null;
-    if (!b) return;
-    lsSet('cost', b.getAttribute('data-c'));
-    syncUI();
-  });
-  document.getElementById('h-noncover').addEventListener('input', function (e) { lsSet('noncover', e.target.value); syncUI(); });
-  document.getElementById('h-decile-grid').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.chip') : null;
-    if (!b) return;
-    lsSet('decile', b.getAttribute('data-d'));
-    syncUI();
-  });
-  document.getElementById('h-gen5-type').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('.seg-btn') : null;
-    if (!b) return;
-    lsSet('gen5', b.getAttribute('data-t'));
-    syncUI();
-  });
   var clientEl = document.getElementById('h-client');
+  var memoEl = document.getElementById('h-summary');
+  if (!clientEl || !memoEl) return;
+
+  function defaultMemo(client) {
+    var head = '[건강자산 상담 메모]' + (client.trim() ? ' ' + client.trim() : '');
+    return head + '\n' + BODY;
+  }
+
+  var storedClient = lsGet('client');
+  clientEl.value = storedClient === null ? '' : storedClient;
+  var storedMemo = lsGet('memo');
+  var manual = lsGet('memoManual') === '1';
+  memoEl.value = (storedMemo !== null && (manual || storedMemo !== defaultMemo(clientEl.value)))
+    ? storedMemo
+    : defaultMemo(clientEl.value);
+
   clientEl.addEventListener('input', function () {
     if (clientEl.value.trim()) lsSet('client', clientEl.value);
     else lsRemove('client');
-    syncUI();
+    if (!manual) memoEl.value = defaultMemo(clientEl.value);
+  });
+
+  memoEl.addEventListener('input', function () {
+    lsSet('memo', memoEl.value);
+    manual = memoEl.value !== defaultMemo(clientEl.value);
+    lsSet('memoManual', manual ? '1' : '0');
   });
 
   var selLabel = document.getElementById('h-select-label');
   document.getElementById('h-select').addEventListener('click', function () {
-    var ta = document.getElementById('h-summary');
-    ta.focus();
-    ta.select();
-    try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    memoEl.focus();
+    memoEl.select();
+    try { memoEl.setSelectionRange(0, memoEl.value.length); } catch (e) {}
     selLabel.textContent = '선택됨 · 길게 눌러 복사';
-    setTimeout(function () { selLabel.textContent = '요약 전체 선택'; }, 2200);
+    setTimeout(function () { selLabel.textContent = '메모 전체 선택'; }, 2200);
   });
 
   var resetArmed = false, resetTimer = null;
@@ -4872,11 +4455,11 @@
       resetBtn.classList.remove('confirming');
       resetLabel.textContent = '초기화';
       clearPrefix(P);
-      syncUI();
+      manual = false;
+      clientEl.value = '';
+      memoEl.value = defaultMemo('');
     }
   });
-
-  syncUI();
 })();
 </script>
 
