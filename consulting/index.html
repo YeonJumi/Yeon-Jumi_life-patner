@@ -1958,6 +1958,93 @@
     text-align: center;
   }
 
+
+  /* ===== Tab 02 비과세 핵심 장점 & 요건 (navy-gold) ===== */
+  .tax-card {
+    background: linear-gradient(150deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border: 1px solid rgba(223, 195, 136, 0.42);
+    color: #F7F4ED;
+  }
+  .tax-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(223, 195, 136, 0.25);
+    margin-bottom: 14px;
+  }
+  .tax-title {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin: 0;
+    line-height: 1.35;
+  }
+  .tax-kicker {
+    font-family: "Bodoni Moda", serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--gold-light);
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+  .tax-points { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) {
+    .tax-points { grid-template-columns: 1fr 1fr; }
+  }
+  .tax-point {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(223, 195, 136, 0.26);
+  }
+  .tax-no {
+    font-family: "Bodoni Moda", serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+  .tax-point h3 {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0 0 4px;
+    line-height: 1.35;
+  }
+  .tax-point p {
+    margin: 0;
+    font-size: 12.6px;
+    line-height: 1.55;
+    color: rgba(247, 244, 237, 0.82);
+  }
+  .tax-req {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(223, 195, 136, 0.25);
+  }
+  .tax-req-title {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .tax-card .kv {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(223, 195, 136, 0.24);
+  }
+  .tax-card .kv span { color: rgba(223, 195, 136, 0.92); }
+  .tax-card .kv strong { color: #FFFFFF; }
+
 </style>
 </head>
 <body>
@@ -2580,6 +2667,7 @@
         <li>인터뷰 내용은 현장 참고용이며, 보험금 지급 여부는 약관·진단서·질병분류코드에 따라 결정됩니다.</li>
       </ul>
     </div>
+    </div>
 
     <div class="sub-panel" id="hs-care" data-subgroup="tab01" role="tabpanel" aria-labelledby="hs-btn-care" hidden>
     <div class="card">
@@ -2857,7 +2945,7 @@
     <div class="tab-head">
       <div>
         <h2>02 · 연금 · 은퇴</h2>
-        <p>연금·변액 은퇴자금 계산기 + 장수 리스크 · 목돈 VS 연금 · 비과세 계좌 VIP 브리핑</p>
+        <p>연금·변액 은퇴자금 계산기 + 목돈 VS 연금 · 비과세 핵심 장점 &amp; 요건</p>
       </div>
       <span class="tab-en">RETIREMENT</span>
     </div>
@@ -2945,62 +3033,8 @@
     </section>
 
     <section class="card">
-      <h2 class="card-title">수익률별 시나리오 비교 <span class="card-note">같은 납입액 기준</span></h2>
-      <div class="table-scroll">
-        <table class="tbl">
-          <thead>
-            <tr><th>구분</th><th>예상 적립액</th><th>원금 대비 수익</th><th>은퇴 갭</th></tr>
-          </thead>
-          <tbody id="r-scenarioBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card">
       <h2 class="card-title">상담 포인트 · 지금 시작해야 하는 이유</h2>
       <div class="insight-box" id="r-delayInsight"></div>
-    </section>
-
-    <section class="card">
-      <h2 class="card-title">장수 리스크 &amp; 종신형 연금 비과세 <span class="card-note">장수의 시대 · 가장 강력한 대비</span></h2>
-      <div class="grid-2">
-        <div class="num-card gold">
-          <span class="num-tag">장수의 시대, 진짜 위험?</span>
-          <h3>돈 없는 노후보다 <strong>돈 있는 노후</strong>가 더 위험하다</h3>
-          <ul class="chk-list">
-            <li>노후에는 <strong>활동력 · 판단력 · 기억력</strong>이 감소됩니다.</li>
-            <li>내 통장에 10억이 있는데, <strong>이를 기억하지 못하는 순간</strong>이 온다 — 이때 어떻게 해야 할지 대비해야 합니다.</li>
-            <li>나이 들면 주식 할 수가 없습니다 — 어플에 들어가 <strong>빨간불·파란불 확인</strong>을 할 수가 없습니다.</li>
-            <li><strong>2025년 보이스피싱 최대치 기록</strong> — 통장에 돈이 있는데 몸이 늙어가는 것이 위험이고, 이로부터 지켜줘야 합니다.</li>
-          </ul>
-        </div>
-        <div class="num-card">
-          <span class="num-tag">장수 리스크를 대비하는 가장 강력한 것</span>
-          <h3>종신형 연금 — 정부도 세금 혜택으로 장려</h3>
-          <ul class="chk-list">
-            <li><strong>소득세법 시행령 제25조 제3항</strong> — 비과세 한도</li>
-            <li><strong>소득세법 시행령 제25조 제4항</strong> — 종신형으로 수령 시 <strong>전액 무제한</strong></li>
-            <li>왜 무제한인가? 평균수명 이상으로 받으면 <strong>장수보험</strong>으로 간주 — 보험금은 비과세가 아니라 <strong>과세대상이 아님</strong>. 보험금은 소득이 아님(예측할 수 없기에).</li>
-            <li>단, 보험금으로 사용하던 <strong>중도인출 · 해약</strong>하게 되면 비과세 한도에 잡힘</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="sub-h">2026년 대한민국, 우리에게 닥친 가장 큰 위험?</div>
-      <p class="lead-text" style="margin-bottom:6px;">위험이 어디에 있는지를 먼저 고민해야 합니다 — 사망 · 질병 · 상해, 그리고 <strong>장수</strong>.</p>
-      <div class="flow">
-        <span class="fnode">사망</span>
-        <span class="farrow">·</span>
-        <span class="fnode">질병</span>
-        <span class="farrow">·</span>
-        <span class="fnode">상해</span>
-        <span class="farrow">·</span>
-        <span class="fnode warn">장수 “장수”</span>
-      </div>
-      <div class="insight-box"><strong>핵심</strong> — “장수의 리스크를 대비할 수 있는 가장 강력한 것 = <strong>종신형 연금</strong>.” 평생 들어오는 현금 흐름으로 노후의 판단력·기억력이 흔들리는 시기에도 생활을 지켜줍니다.</div>
-      <ul class="note-list">
-        <li>참고: 비과세 한도·종신형 수령 요건 등 세부 내용은 소득세법 시행령 및 개정 시행령 기준으로 확인해 주세요.</li>
-      </ul>
     </section>
 
     <section class="card">
@@ -3124,83 +3158,38 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2 class="card-title">VIP 브리핑 · 비과세 계좌 vs 미국 직접투자 <span class="card-note">나스닥100 연 15% 가정 예시 · 2026.10.14 가입안내서 기준</span></h2>
-      <p class="lead-text">같은 나스닥100 수익률(연 15% 가정)이라도 <strong>비과세 계좌</strong>와 <strong>미국 직접투자</strong>의 세후 결과는 달라집니다. 납입 방식에 따라 비교해 보세요.</p>
-
-      <div class="seg" id="vip-seg" role="tablist" aria-label="납입 방식 선택">
-        <button type="button" class="seg-btn" data-v="monthly" role="tab" aria-selected="true">월납 150만 × 10년</button>
-        <button type="button" class="seg-btn" data-v="lump" role="tab" aria-selected="false">일시납 1억</button>
+    <section class="card tax-card">
+      <div class="tax-card-head">
+        <h2 class="tax-title">비과세 핵심 장점 &amp; 요건</h2>
+        <span class="tax-kicker">TAX BENEFIT</span>
       </div>
 
-      <div class="mode-panel" id="vip-monthly" data-group="vip" role="tabpanel">
-        <div class="sub-h" style="margin-top:14px;">월납 150만 × 10년 — 총 납입 1억 8,000만 원</div>
-        <div class="table-scroll">
-          <table class="tbl compact">
-            <thead>
-              <tr><th>경과</th><th>비과세 계좌 우위 (미국 직접투자 대비)</th><th>비교 시점 금액</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>10년</strong></td><td>+194만 원</td><td>손익분기</td></tr>
-              <tr><td><strong>15년</strong></td><td>+2,478만 원</td><td>—</td></tr>
-              <tr class="is-active"><td><strong>20년</strong></td><td>+5,423만 원</td><td>13억 948만 vs 12억 5,525만</td></tr>
-              <tr><td><strong>25년</strong></td><td>+8,158만 원</td><td>—</td></tr>
-              <tr><td><strong>30년</strong></td><td>+7,494만 원</td><td>—</td></tr>
-            </tbody>
-          </table>
+      <div class="tax-points">
+        <div class="tax-point">
+          <span class="tax-no">01</span>
+          <div>
+            <h3>금융소득종합과세 무관</h3>
+            <p>금융소득종합과세와 무관하게 운용할 수 있습니다.</p>
+          </div>
         </div>
+        <div class="tax-point">
+          <span class="tax-no">02</span>
+          <div>
+            <h3>건강보험료 산정 제외</h3>
+            <p>건강보험료 산정에서 제외됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tax-req">
+        <div class="tax-req-title">비과세 요건</div>
         <div class="kv-list cols-2">
-          <div class="kv"><span>10년간 사업비</span><strong>약 1,446만 원 (8.0%)</strong></div>
-          <div class="kv gold"><span>10년차 면제 양도세</span><strong>4,585만 원</strong></div>
-          <div class="kv"><span>20년차 면제 양도세</span><strong>3억 257만 원</strong></div>
+          <div class="kv"><span>월적립식</span><strong>월 150만 이하 · 5년납 이상 · 균등납 · 10년 유지</strong></div>
+          <div class="kv"><span>일시납</span><strong>1억 이하 · 10년 유지</strong></div>
         </div>
-        <p class="mode-note">손익분기 10년 — 10년까지는 사업비와 세금 면제의 효과가 비슷해지고, 이후부터 비과세 계좌의 우위가 커집니다.</p>
       </div>
-
-      <div class="mode-panel" id="vip-lump" data-group="vip" role="tabpanel" hidden>
-        <div class="sub-h" style="margin-top:14px;">일시납 1억 원</div>
-        <div class="table-scroll">
-          <table class="tbl compact">
-            <thead>
-              <tr><th>경과</th><th>비과세 계좌 우위 (미국 직접투자 대비)</th><th>비교 시점 금액</th></tr>
-            </thead>
-            <tbody>
-              <tr class="is-active"><td><strong>10년</strong></td><td>+2,539만 원</td><td>3억 5,879만 vs 3억 3,340만</td></tr>
-              <tr><td><strong>15년</strong></td><td>+5,197만 원</td><td>—</td></tr>
-              <tr><td><strong>20년</strong></td><td>+8,841만 원</td><td>13억 4,980만 vs 12억 6,138만</td></tr>
-              <tr><td><strong>25년</strong></td><td>+1억 2,879만 원</td><td>—</td></tr>
-              <tr><td><strong>30년</strong></td><td>+1억 4,634만 원</td><td>—</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="kv-list cols-2">
-          <div class="kv"><span>10년간 사업비</span><strong>약 756만 원 (7.6%)</strong></div>
-          <div class="kv gold"><span>10년차 면제 양도세</span><strong>6,513만 원</strong></div>
-          <div class="kv"><span>20년차 면제 양도세</span><strong>3억 2,686만 원</strong></div>
-        </div>
-        <p class="mode-note">일시납은 초기 사업비 비중이 낮아 10년차부터 바로 비과세 계좌의 우위가 나타납니다.</p>
-      </div>
-
-      <div class="sub-h">비과세 계좌 추가 강점 5</div>
-      <div class="num-grid cols-2">
-        <div class="num-card"><span class="num-tag">01</span><h3>금융소득종합과세 무관</h3><p>금융소득종합과세와 무관하게 운용할 수 있습니다.</p></div>
-        <div class="num-card"><span class="num-tag">02</span><h3>건강보험료 산정 제외</h3><p>건강보험료 산정에서 제외됩니다.</p></div>
-        <div class="num-card"><span class="num-tag">03</span><h3>사망 시 원금 최저 보증</h3><p>사망 시 원금을 최저 보증합니다.</p></div>
-        <div class="num-card"><span class="num-tag">04</span><h3>세금 없는 리밸런싱 &amp; 연금 전환</h3><p>세금 없는 리밸런싱(연 12회 무료)과 연금 전환을 활용할 수 있습니다.</p></div>
-        <div class="num-card"><span class="num-tag">05</span><h3>유연한 중도인출</h3><p>일시납 기준 유연한 중도인출(연 12회 · 4회 무료)이 가능합니다.</p></div>
-      </div>
-
-      <div class="sub-h">비과세 요건</div>
-      <div class="kv-list cols-2">
-        <div class="kv"><span>월적립식</span><strong>월 150만 이하 · 5년납 이상 · 균등납 · 10년 유지</strong></div>
-        <div class="kv"><span>일시납</span><strong>1억 이하 · 10년 유지</strong></div>
-      </div>
-
-      <ul class="note-list">
-        <li><strong>필수 유의사항</strong> — 연 15%는 과거 지수 참고 가정치이며 미래 수익을 보장하지 않습니다. 변액보험은 실적배당형 상품으로 원금 손실이 발생할 수 있습니다.</li>
-        <li>참고 예시: 2026.10.14 가입안내서 기준 · 실제 수익률·세금·사업비는 상품·약관·시장 상황에 따라 달라집니다.</li>
-      </ul>
     </section>
+
 <section class="card">
       <label class="field-label" for="r-clientLabel">고객명 · 메모 (선택)</label>
       <input type="text" class="txt-input" id="r-clientLabel" placeholder="예: 박OO 고객님 (35세 · 은퇴설계 상담)">
@@ -5014,26 +5003,6 @@
     $("r-chartSubtitle").textContent = yearsToRetire + "년간 적립 추이 (연 " + annualRate.toFixed(1) + "%)";
     renderChart(yearsToRetire, currentAsset, monthlySave, annualRate, needed);
 
-    var scenarios = [
-      { label: "안정형 3%", rate: 3 },
-      { label: "균형형 5%", rate: 5 },
-      { label: "성장형 7%", rate: 7 }
-    ];
-    var tbody = $("r-scenarioBody");
-    tbody.innerHTML = scenarios.map(function (sc) {
-      var fv = calcFV(currentAsset, monthlySave, yearsToRetire, sc.rate);
-      var gain = fv - totalPrincipal;
-      var scGap = fv - needed;
-      var isActive = Math.abs(sc.rate - annualRate) < 0.01 ? "is-active" : "";
-      var gapText = scGap >= 0 ? "+" + fmtKRW(scGap) : fmtKRW(scGap);
-      return '<tr class="' + isActive + '">' +
-        '<td>' + sc.label + '</td>' +
-        '<td>' + fmtKRW(fv) + '</td>' +
-        '<td>+' + fmtKRW(Math.max(0, gain)) + '</td>' +
-        '<td style="color:' + (scGap >= 0 ? "var(--ok)" : "var(--warn)") + ';">' + gapText + '</td>' +
-        '</tr>';
-    }).join("");
-
     var insightEl = $("r-delayInsight");
     var extraNow = Math.max(0, Math.round(monthlyNeededNow - monthlySave));
     var extraDelay = Math.max(0, Math.round(monthlyNeededDelay - monthlyNeededNow));
@@ -5871,32 +5840,6 @@
     if (!valid) initial = btns[0].getAttribute('data-sub');
     show(initial, false);
   });
-
-  /* ============================================================
-     VIP 브리핑 toggle (Tab 02)
-     ============================================================ */
-  var vipSeg = document.getElementById('vip-seg');
-  if (vipSeg) {
-    var vipBtns = Array.prototype.slice.call(vipSeg.querySelectorAll('.seg-btn'));
-    var vipPanels = Array.prototype.slice.call(document.querySelectorAll('.mode-panel[data-group="vip"]'));
-    function showVip(v, persist) {
-      vipBtns.forEach(function (b) {
-        var on = b.getAttribute('data-v') === v;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      vipPanels.forEach(function (p) { p.hidden = p.id !== ('vip-' + v); });
-      if (persist) {
-        try { localStorage.setItem('cs_vip_mode', v); } catch (e) {}
-      }
-    }
-    vipBtns.forEach(function (b) {
-      b.addEventListener('click', function () { showVip(b.getAttribute('data-v'), true); });
-    });
-    var vipInit = 'monthly';
-    try { if (localStorage.getItem('cs_vip_mode') === 'lump') vipInit = 'lump'; } catch (e) {}
-    showVip(vipInit, false);
-  }
 
   /* ============================================================
      Copy modal (textarea · no clipboard API)
