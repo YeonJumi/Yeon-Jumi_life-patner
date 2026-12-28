@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>연주미 · Financial Consultant</title>
+<meta name="description" content="AIA프리미어파트너스 팀장 · Designing Trust, Building Life · 2026·2027 MDRT (KR·US) · 우수인증설계사">
+<meta property="og:type" content="website">
+<meta property="og:title" content="연주미 · Financial Consultant">
+<meta property="og:description" content="AIA프리미어파트너스 팀장 · Designing Trust, Building Life · 개인·법인 종합 컨설팅">
+<meta property="og:url" content="https://yeonjumi.github.io/Yeon-Jumi_life-patner/">
+<meta property="og:site_name" content="연주미 · Financial Consultant">
+<meta property="og:image" content="https://yeonjumi.github.io/Yeon-Jumi_life-patner/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연주미 · Financial Consultant">
+<meta name="twitter:description" content="AIA프리미어파트너스 팀장 · Designing Trust, Building Life">
+<meta name="twitter:image" content="https://yeonjumi.github.io/Yeon-Jumi_life-patner/og-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Hahmlet:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+  :root {
+    --bg: #F7F4EE;
+    --surface: #FFFFFF;
+    --navy: #0F1E37;
+    --navy-mid: #1B3154;
+    --gold: #B68F46;
+    --gold-light: #DFC388;
+    --gold-tint: #F4EDE0;
+    --brown: #5D4C39;
+    --text: #1B1D22;
+    --text-muted: #5E6169;
+    --border: #E3DDD0;
+    --radius: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0A1322;
+      --surface: #121F36;
+      --navy: #0C182D;
+      --navy-mid: #1A3053;
+      --gold: #D3B26A;
+      --gold-light: #E8CF96;
+      --gold-tint: rgba(211, 178, 106, 0.13);
+      --brown: #C9B596;
+      --text: #F4F0E8;
+      --text-muted: #A7B1C4;
+      --border: #243758;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 0 18px calc(52px + env(safe-area-inset-bottom));
+  }
+
+  /* Sticky Top Nav */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .topnav { background: rgba(10, 19, 34, 0.92); }
+  }
+
+  .topnav-inner {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 9px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand-logo-nav {
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    min-width: 0;
+  }
+
+  .nav-links a {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .hero {
+    margin: 18px 0 28px;
+    background: linear-gradient(155deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #F6F3EC;
+    border-radius: 24px;
+    padding: 32px 22px 30px;
+    border: 1px solid rgba(223, 195, 136, 0.32);
+    text-align: center;
+  }
+
+  @media (min-width: 700px) {
+    .hero { padding: 48px 46px 42px; }
+  }
+
+  .avatar-ring {
+    width: 124px;
+    height: 124px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    padding: 3.5px;
+    background: linear-gradient(135deg, #DFC388 0%, #9E7735 55%, #DFC388 100%);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  }
+
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    background: #1B3154;
+  }
+
+  .hero-name {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+  }
+
+  .hero-en {
+    font-family: "Bodoni Moda", serif;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    color: var(--gold-light);
+    margin: 0 0 16px;
+  }
+
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .hero-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #10203B;
+    background: linear-gradient(135deg, #E8CF96 0%, #C7A054 100%);
+    padding: 5px 12px;
+    border-radius: 99px;
+  }
+
+  .hero-badge.outline {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--gold-light);
+    border: 1px solid rgba(223, 195, 136, 0.45);
+  }
+
+  .hero-tagline {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: rgba(246, 243, 236, 0.94);
+    max-width: 480px;
+    margin: 0 auto 24px;
+  }
+
+  .hero-role {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: rgba(246, 243, 236, 0.72);
+    letter-spacing: 0.04em;
+    margin: -2px 0 8px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-gold, .btn-outline, .btn-kakao {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 99px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  .btn-gold {
+    background: var(--gold-light);
+    color: #10203B;
+    border: 1px solid var(--gold-light);
+  }
+
+  .btn-kakao {
+    background: #FEE500;
+    color: #191919;
+    border: 1px solid #FEE500;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #F6F3EC;
+    border: 1px solid rgba(223, 195, 136, 0.55);
+  }
+
+  .btn-navy {
+    appearance: none;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 12px;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: #F6F3EC;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .btn-navy {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: #10203B;
+    }
+  }
+
+  /* Inquiry Form */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 600px) {
+    .form-grid.two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .field label { color: var(--gold-light); }
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    appearance: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .field textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  .form-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0 0 14px;
+    line-height: 1.5;
+  }
+
+  .form-err {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #B42318;
+    margin: 0 0 10px;
+    display: none;
+  }
+
+  .result-box {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(182, 143, 70, 0.5);
+    background: var(--gold-tint);
+    display: none;
+  }
+
+  .result-box.open { display: block; }
+
+  .result-box p {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .result-box p { color: var(--gold-light); }
+  }
+
+  .result-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 112px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .result-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 560px) {
+    .result-actions { grid-template-columns: 1fr 1fr; }
+  }
+
+  .btn-sub {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .saved-list {
+    margin-top: 16px;
+    display: none;
+  }
+
+  .saved-list.has-items { display: block; }
+
+  .saved-head {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 8px;
+  }
+
+  .saved-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--bg);
+    margin-bottom: 8px;
+  }
+
+  .saved-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .saved-item-top strong {
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .saved-del {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: inherit;
+    padding: 6px 8px;
+    min-height: 36px;
+    cursor: pointer;
+  }
+
+  .saved-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .saved-msg {
+    font-size: 13px;
+    color: var(--text);
+    white-space: pre-wrap;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Section */
+  section {
+    margin-bottom: 30px;
+    scroll-margin-top: 66px;
+  }
+
+  .sec-head {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .sec-title {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 19.5px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .sec-title { color: var(--gold-light); }
+  }
+
+  .sec-en {
+    font-family: "Bodoni Moda", serif;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--brown);
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+  }
+
+  .lead {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 16px;
+    line-height: 1.72;
+    margin: 0 0 12px;
+    color: var(--text);
+  }
+
+  .body-text {
+    font-size: 14px;
+    line-height: 1.72;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .sig-row {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .sig-label {
+    font-family: "Hahmlet", serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .sig-img {
+    height: 44px;
+    width: auto;
+    display: block;
+    opacity: 0.9;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .sig-img { filter: invert(1) brightness(0.95); }
+  }
+
+  /* Timeline */
+  .timeline {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .tl-row {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .tl-year {
+    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .tl-text strong {
+    display: block;
+    font-size: 14.2px;
+    color: var(--text);
+    margin-bottom: 1px;
+  }
+
+  .tl-text span {
+    font-size: 12.8px;
+    color: var(--text-muted);
+  }
+
+  /* Licenses */
+  .license-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  @media (min-width: 640px) {
+    .license-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .lic-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 11px;
+    text-align: center;
+    font-size: 12.8px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    line-height: 1.35;
+  }
+
+  .lic-item.highlight {
+    background: var(--gold-tint);
+    border-color: rgba(182, 143, 70, 0.5);
+    color: var(--brown);
+    grid-column: span 2;
+    gap: 14px;
+    padding: 14px 18px;
+    text-align: left;
+    justify-content: center;
+  }
+
+  .lic-logo {
+    height: 44px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .lic-logo.cic {
+    height: 36px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .lic-logo {
+      filter: brightness(0) invert(1);
+      opacity: 0.94;
+    }
+  }
+
+  .lic-meta strong {
+    display: block;
+    font-size: 13.8px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .lic-meta strong { color: var(--gold-light); }
+  }
+
+  .lic-meta span {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Consulting Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 660px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+
+  .consult-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 18px;
+  }
+
+  .consult-tag {
+    font-family: "Bodoni Moda", serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .consult-card h3 {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 17.5px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    color: var(--navy);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .consult-card h3 { color: var(--gold-light); }
+  }
+
+  .consult-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .consult-list li {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .consult-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .consult-list strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .consult-list span {
+    font-size: 12.6px;
+    color: var(--text-muted);
+    line-height: 1.48;
+    display: block;
+  }
+
+  /* Brochure Gallery */
+  .brochure-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .brochure-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .brochure-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    padding: 0;
+    appearance: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  .brochure-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .brochure-cap {
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .brochure-cap span {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  /* Values */
+  .values-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .values-strip { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .val-box {
+    background: var(--gold-tint);
+    border: 1px solid rgba(182, 143, 70, 0.35);
+    border-radius: var(--radius);
+    padding: 17px 16px;
+  }
+
+  .val-box h3 {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--brown);
+    margin: 0 0 5px;
+  }
+
+  .val-box p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* Contact Card */
+  .contact-card {
+    background: linear-gradient(155deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: #F6F3EC;
+    border-radius: 22px;
+    padding: 28px 22px;
+    text-align: center;
+    border: 1px solid rgba(223, 195, 136, 0.3);
+  }
+
+  .contact-card h2 {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 21px;
+    margin: 0 0 6px;
+    color: #FFFFFF;
+  }
+
+  .contact-card > p {
+    font-size: 13.5px;
+    color: rgba(246, 243, 236, 0.8);
+    margin: 0 0 20px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    max-width: 480px;
+    margin: 0 auto 20px;
+  }
+
+  @media (min-width: 520px) {
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .contact-tile {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(223, 195, 136, 0.3);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: #FFFFFF;
+    text-align: left;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-tile small {
+    font-size: 11px;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .contact-tile strong {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(7, 13, 24, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 86vh;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+
+  .lb-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    appearance: none;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(16, 32, 59, 0.8);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 14px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 28px;
+  }
+
+  .footer-logo {
+    height: 42px;
+    width: auto;
+    display: block;
+    margin: 0 auto 10px;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand-link" href="#top">
+      <img src="logo.png" alt="JM YEON" class="brand-logo-nav">
+    </a>
+    <div class="nav-links">
+      <a href="#about">소개</a>
+      <a href="#licenses">자격</a>
+      <a href="#consulting">컨설팅</a>
+      <a href="#inquiry">상담요청</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="avatar-ring">
+      <img src="profile.jpg" alt="연주미 프로필 사진" class="avatar-img">
+    </div>
+    <h1 class="hero-name">연주미</h1>
+    <p class="hero-role">AIA프리미어파트너스 팀장</p>
+    <p class="hero-en" style="text-transform:none; letter-spacing:0.06em;">Designing Trust, Building Life</p>
+
+    <div class="hero-badges">
+      <span class="hero-badge outline">2026 · 2027 MDRT (KR · US)</span>
+      <span class="hero-badge outline">우수인증설계사</span>
+    </div>
+
+    <p class="hero-tagline">
+      “자산을 넘어 사람과 인생을 지키는 일입니다.<br>
+      그래서 저는 제 직업이 자랑스럽습니다.”
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn-gold" href="tel:010-4030-2072">전화 상담하기</a>
+      <a class="btn-gold" href="https://open.kakao.com/o/sHxIdOPd">카카오톡 상담하기</a>
+      <a class="btn-gold" href="#inquiry">상담 요청하기</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="sec-head">
+      <h2 class="sec-title">소개말</h2>
+      <span class="sec-en">About</span>
+    </div>
+    <div class="panel">
+      <p class="lead">
+        연주미 전문 컨설턴트 입니다.
+      </p>
+      <p class="body-text" style="margin-bottom:12px;">
+        위험관리 · 투자 · 절세 · 은퇴 · 상속·증여까지<br>
+        전문적인 분석과 전략을 바탕으로 맞춤형 솔루션을 제안드립니다.
+      </p>
+      <p class="body-text" style="margin-bottom:12px;">
+        소중한 자산일수록 관리의 기준은 달라야 합니다.<br>
+        정교한 통찰과 바른 신념으로 사명을 다하겠습니다.
+      </p>
+      <p class="body-text" style="margin-bottom:14px;">
+        제가 하는 이 일은, 자산을 넘어 사람과 인생을 지키는 일입니다.<br>
+        그래서 저는 제 직업이 자랑스럽습니다.<br>
+        자산을 지키는 일이 곧 사람과 인생을 지키는 일이라는 자부심으로<br>
+        숭고한 가치를 올바르게 전달하는 전문가가 되겠습니다.
+      </p>
+      <p class="lead" style="margin-bottom:0; color:var(--brown);">
+        “사람을 우선하여 진정으로 위하는 일,<br>
+        제게 맡겨진 사명을 다하는 일입니다.”
+      </p>
+
+      <div class="sig-row">
+        <span class="sig-label">연주미 팀장</span>
+        <img src="signature.png" alt="연주미 자필 서명" class="sig-img">
+      </div>
+    </div>
+  </section>
+
+  <section id="licenses">
+    <div class="sec-head">
+      <h2 class="sec-title">보유 자격 사항</h2>
+      <span class="sec-en">Licenses</span>
+    </div>
+    <div class="license-grid">
+      <div class="lic-item highlight">
+        <img src="mdrt.png" alt="MDRT 공식 로고" class="lic-logo">
+        <div class="lic-meta">
+          <strong>2026 · 2027 MDRT (KR · US)</strong>
+          <span>2년 연속 달성 · 상위 1% 설계사 자격</span>
+        </div>
+      </div>
+      <div class="lic-item highlight">
+        <img src="cic.png" alt="우수인증설계사 공식 로고" class="lic-logo cic">
+        <div class="lic-meta">
+          <strong>우수인증설계사</strong>
+          <span>Certified Insurance Consultant</span>
+        </div>
+      </div>
+      <div class="lic-item">생명보험설계사</div>
+      <div class="lic-item">손해보험설계사</div>
+      <div class="lic-item">변액보험판매관리사</div>
+      <div class="lic-item">증권투자권유대행인</div>
+      <div class="lic-item">펀드투자권유대행인</div>
+      <div class="lic-item">퇴직연금모집인자격</div>
+    </div>
+  </section>
+
+  <section id="consulting">
+    <div class="sec-head">
+      <h2 class="sec-title">컨설팅 영역</h2>
+      <span class="sec-en">Consulting</span>
+    </div>
+    <div class="grid-2">
+      <article class="consult-card">
+        <span class="consult-tag">PERSONAL</span>
+        <h3>개인 종합 컨설팅</h3>
+        <ul class="consult-list">
+          <li>
+            <strong>보험 종합분석 및 설계</strong>
+            <span>기존 계약 분석 및 개인별 맞춤 분석 (전 보험사 취급 가능)</span>
+          </li>
+          <li>
+            <strong>저축 및 투자 포트폴리오</strong>
+            <span>현금흐름 기반 효율적인 자산 운용 안내</span>
+          </li>
+          <li>
+            <strong>절세 전략 · 세금 컨설팅</strong>
+            <span>연말정산 세액공제 • 비과세 컨설팅</span>
+          </li>
+          <li>
+            <strong>은퇴 · 노후대비 연금 컨설팅</strong>
+            <span>개별 운용 전략을 활용한 체계적인 연금컨설팅</span>
+          </li>
+          <li>
+            <strong>상속 · 증여 컨설팅</strong>
+            <span>사전 증여 및 종신·상속 재원 마련 전략 수립</span>
+          </li>
+        </ul>
+      </article>
+
+      <article class="consult-card">
+        <span class="consult-tag">CORPORATE CEO</span>
+        <h3>법인 · CEO 컨설팅</h3>
+        <ul class="consult-list">
+          <li>
+            <strong>CEO 퇴직플랜 · 법인자금</strong>
+            <span>정책자금 조달 • 정관분석<br>노무 • 세무 • 법무자문<br>자금유동화 • 배당 • 가업승계</span>
+          </li>
+          <li>
+            <strong>퇴직연금제도 도입 · 관리</strong>
+            <span>임직원 퇴직계좌 운용 (DB / DC / IRP) 안내</span>
+          </li>
+          <li>
+            <strong>기업 &amp; CEO 리스크 관리</strong>
+            <span>상속세 • 가지급금 • 가수금 • 비상장주식 가치평가</span>
+          </li>
+          <li>
+            <strong>중대재해처벌법 위험관리</strong>
+            <span>임직원 산재사고 대비 단체보험 설계</span>
+          </li>
+          <li>
+            <strong>개인사업자 법인전환</strong>
+            <span>법인전환 방식 선정 및 실무 절차 안내</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="sec-head">
+      <h2 class="sec-title">연주미의 흔들림 없는 3대 원칙</h2>
+      <span class="sec-en">Principles</span>
+    </div>
+    <div class="values-strip">
+      <div class="val-box">
+        <h3>진심</h3>
+        <p>사람을 우선하여 진정으로 위하는 마음</p>
+      </div>
+      <div class="val-box">
+        <h3>정교</h3>
+        <p>정교한 통찰과 올바른 전략으로 최선의 역할을 다하는 자세</p>
+      </div>
+      <div class="val-box">
+        <h3>사명</h3>
+        <p>사람과 인생을 지키는 일에 대한 무게와 신뢰를 지키고<br>끝까지 책임을 다하는 태도</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquiry">
+    <div class="sec-head">
+      <h2 class="sec-title">상담 요청하기</h2>
+      <span class="sec-en">Inquiry</span>
+    </div>
+    <div class="panel">
+      <p class="form-note">
+        성함과 연락처, 궁금하신 내용을 남겨 주시면 정리된 상담 요청서가 생성됩니다.
+        아래 버튼으로 내용을 바로 선택·복사해 카카오톡 오픈채팅으로 보내실 수 있어요.
+      </p>
+      <div class="form-grid two">
+        <div class="field">
+          <label for="req-name">성함 *</label>
+          <input id="req-name" type="text" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <label for="req-phone">연락처 *</label>
+          <input id="req-phone" type="tel" placeholder="010-0000-0000">
+        </div>
+      </div>
+      <div class="form-grid two">
+        <div class="field">
+          <label for="req-topic">상담 분야</label>
+          <select id="req-topic">
+            <option value="보험금청구">보험금청구</option>
+            <option value="기존 보험내역 분석">기존 보험내역 분석</option>
+            <option value="건강보험 설계요청 (실비•암뇌심•치료비•치매간병인•운전자•태아 등)">건강보험 설계요청 (실비•암뇌심•치료비•치매간병인•운전자•태아 등)</option>
+            <option value="저축 및 투자 포트폴리오">저축 및 투자 포트폴리오</option>
+            <option value="연금컨설팅">연금컨설팅</option>
+            <option value="세금컨설팅 (세액공제 및 비과세)">세금컨설팅 (세액공제 및 비과세)</option>
+            <option value="CEO 및 고액자산가 컨설팅">CEO 및 고액자산가 컨설팅</option>
+            <option value="기타문의">기타문의</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="req-time">희망 연락 시간</label>
+          <input id="req-time" type="text" placeholder="예: 평일 오후 2~5시 / 언제든 가능">
+        </div>
+      </div>
+      <div class="field">
+        <label for="req-msg">문의 내용 및 요청사항 *</label>
+        <textarea id="req-msg" placeholder="현재 가입하신 보험 점검, 연금·절세 설계, 법인 상담 등 편하게 적어 주세요."></textarea>
+      </div>
+      <p id="form-err" class="form-err"></p>
+      <button type="button" id="req-submit" class="btn-navy">상담 요청서 작성하기</button>
+
+      <div id="result-box" class="result-box">
+        <p>상담 요청서가 준비됐어요! 내용을 복사해 카카오톡으로 보내 주세요.</p>
+        <textarea id="result-text" readonly></textarea>
+        <div class="result-actions">
+          <button type="button" id="select-all-btn" class="btn-sub">내용 전체 선택</button>
+          <a class="btn-kakao" style="border-radius:10px;" href="https://open.kakao.com/o/sHxIdOPd">카카오톡 오픈채팅 열기</a>
+        </div>
+      </div>
+
+      <div id="saved-list" class="saved-list">
+        <p class="saved-head">저장된 상담 요청 내역</p>
+        <div id="saved-items"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-card">
+      <h2>Contact</h2>
+      <p>개인·법인 종합 컨설팅부터 마케팅·디자인 협업까지 편하게 연락해 주세요.</p>
+      <div class="contact-grid">
+        <a class="contact-tile" href="tel:010-4030-2072">
+          <small>MOBILE</small>
+          <strong>010-4030-2072</strong>
+        </a>
+        <div class="contact-tile">
+          <small>FAX</small>
+          <strong>0504-043-2072</strong>
+        </div>
+        <div class="contact-tile" style="user-select:text;-webkit-user-select:text;">
+          <small>EMAIL</small>
+          <strong>yeon2072@gmail.com</strong>
+        </div>
+        <a class="contact-tile" href="https://www.instagram.com/life.jm_partner/">
+          <small>INSTAGRAM</small>
+          <strong>@life.jm_partner</strong>
+        </a>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a class="btn-gold" href="https://open.kakao.com/o/sHxIdOPd">카카오톡 상담하기</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="logo.png" alt="JM YEON" class="footer-logo">
+    <p>© 연주미 · JM YEON · All rights reserved.</p>
+  </footer>
+</main>
+
+<script>
+(function() {
+  var PREFIX = 'jm_inq_';
+  var nameEl = document.getElementById('req-name');
+  var phoneEl = document.getElementById('req-phone');
+  var topicEl = document.getElementById('req-topic');
+  var timeEl = document.getElementById('req-time');
+  var msgEl = document.getElementById('req-msg');
+  var errEl = document.getElementById('form-err');
+  var submitBtn = document.getElementById('req-submit');
+  var resultBox = document.getElementById('result-box');
+  var resultText = document.getElementById('result-text');
+  var selectAllBtn = document.getElementById('select-all-btn');
+  var savedList = document.getElementById('saved-list');
+  var savedItems = document.getElementById('saved-items');
+
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    var pad = function(n) { return n < 10 ? '0' + n : String(n); };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function renderSaved() {
+    var rows = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(PREFIX) === 0) {
+          try {
+            var item = JSON.parse(localStorage.getItem(k));
+            if (item && item.ts) rows.push({ key: k, data: item });
+          } catch (e) {}
+        }
+      }
+    } catch (e) {}
+
+    rows.sort(function(a, b) { return b.data.ts - a.data.ts; });
+    savedItems.innerHTML = '';
+    if (!rows.length) {
+      savedList.classList.remove('has-items');
+      return;
+    }
+    savedList.classList.add('has-items');
+
+    rows.forEach(function(row) {
+      var d = row.data;
+      var card = document.createElement('div');
+      card.className = 'saved-item';
+
+      var top = document.createElement('div');
+      top.className = 'saved-item-top';
+
+      var strong = document.createElement('strong');
+      strong.textContent = d.name + ' · ' + d.topic;
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'saved-del';
+      del.textContent = '삭제';
+      del.addEventListener('click', function() {
+        try { localStorage.removeItem(row.key); } catch (e) {}
+        renderSaved();
+      });
+
+      top.appendChild(strong);
+      top.appendChild(del);
+
+      var meta = document.createElement('div');
+      meta.className = 'saved-meta';
+      meta.textContent = d.phone + (d.time ? ' · ' + d.time : '') + ' · ' + fmtDate(d.ts);
+
+      var msg = document.createElement('p');
+      msg.className = 'saved-msg';
+      msg.textContent = d.msg;
+
+      card.appendChild(top);
+      card.appendChild(meta);
+      card.appendChild(msg);
+      savedItems.appendChild(card);
+    });
+  }
+
+  submitBtn.addEventListener('click', function() {
+    var name = nameEl.value.trim();
+    var phone = phoneEl.value.trim();
+    var topic = topicEl.value;
+    var time = timeEl.value.trim();
+    var msg = msgEl.value.trim();
+
+    if (!name || !phone || !msg) {
+      errEl.textContent = '성함, 연락처, 문의 내용을 모두 입력해 주세요.';
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+
+    var now = Date.now();
+    var summary =
+      '[상담 요청 · 연주미 컨설턴트]\n' +
+      '- 성함: ' + name + '\n' +
+      '- 연락처: ' + phone + '\n' +
+      '- 상담 분야: ' + topic + '\n' +
+      (time ? '- 희망 시간: ' + time + '\n' : '') +
+      '- 문의 내용:\n' + msg;
+
+    resultText.value = summary;
+    resultBox.classList.add('open');
+
+    try {
+      localStorage.setItem(PREFIX + now, JSON.stringify({
+        ts: now, name: name, phone: phone, topic: topic, time: time, msg: msg
+      }));
+    } catch (e) {}
+
+    nameEl.value = '';
+    phoneEl.value = '';
+    timeEl.value = '';
+    msgEl.value = '';
+    renderSaved();
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  selectAllBtn.addEventListener('click', function() {
+    resultText.focus();
+    resultText.select();
+    if (resultText.setSelectionRange) {
+      resultText.setSelectionRange(0, resultText.value.length);
+    }
+  });
+
+  renderSaved();
+})();
+</script>
+</body>
+</html>
